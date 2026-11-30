@@ -5,7 +5,7 @@
 - Environment: scicode
 - Pattern: early exit passes
 - Severity: high
-- Status (as of 2026-11-17): open; fix PR [#4946](https://github.com/NVIDIA-NeMo/Gym/pull/4946) (community, open)
+- Status (as of 2026-11-30): open; fix PR [#4946](https://github.com/NVIDIA-NeMo/Gym/pull/4946) (community, open)
 
 ## Summary
 
@@ -19,4 +19,4 @@ A SciCode sub-step passes when its test program exits with code 0. Nothing confi
 
 ## Run
 
-Run from the repository root with `resources_servers/scicode` on `PYTHONPATH`. The issue has the full context, the code links and the suggested fixes.
+Run `python repro.py` from the repository root with `resources_servers/scicode` on `PYTHONPATH`. The issue has the full context, the code links and the suggested fixes.

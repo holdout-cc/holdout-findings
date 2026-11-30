@@ -5,7 +5,7 @@
 - Environment: deepwiki, scratchpad
 - Pattern: substring match
 - Severity: low
-- Status (as of 2026-11-17): open; fix PR [#2958](https://github.com/PrimeIntellect-ai/verifiers/pull/2958) (community, open)
+- Status (as of 2026-11-30): open; fix PR [#2958](https://github.com/PrimeIntellect-ai/verifiers/pull/2958) (community, open)
 
 ## Summary
 
@@ -19,4 +19,4 @@ Two example environments grade the final reply with a bare substring check and n
 
 ## Run
 
-The issue has the full context, the code links and the suggested fixes.
+Run `python repro.py` with `verifiers` and the `deepwiki` and `scratchpad` example environments (`environments/deepwiki`, `environments/scratchpad`, each a package with its own `pyproject.toml`) importable. The issue has the full context, the code links and the suggested fixes.

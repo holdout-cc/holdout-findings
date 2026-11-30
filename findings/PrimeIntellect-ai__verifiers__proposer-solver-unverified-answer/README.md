@@ -5,7 +5,7 @@
 - Environment: proposer_solver
 - Pattern: unverified label
 - Severity: high
-- Status (as of 2026-11-17): open; fix PR [#2965](https://github.com/PrimeIntellect-ai/verifiers/pull/2965) (community, open)
+- Status (as of 2026-11-30): open; fix PR [#2965](https://github.com/PrimeIntellect-ai/verifiers/pull/2965) (community, open)
 
 ## Summary
 
@@ -19,4 +19,4 @@ In the self-play `proposer_solver` environment, the proposer's contract answer b
 
 ## Run
 
-The issue has the full context, the code links and the suggested fixes.
+Run `python repro.py` with `verifiers` and the `proposer_solver` example environment (`environments/proposer_solver`, a package with its own `pyproject.toml`) importable. The issue has the full context, the code links and the suggested fixes.

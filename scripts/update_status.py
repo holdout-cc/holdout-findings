@@ -11,7 +11,7 @@ intake list for new issue URLs. One run:
      state, state reason, fix pull requests and maintainer engagement;
   4. recomputes the totals and writes findings.json;
   5. regenerates, in README.md, the counts sentence, the "Status as of" line,
-     the findings table and the severity sentence (each between
+     the list of fixed issues, the findings table and the severity sentence (each between
      `<!-- name:start -->` and `<!-- name:end -->` markers);
   6. regenerates the "- Status" line of each findings/*/README.md.
 
@@ -33,7 +33,9 @@ issue). Pull request URLs listed in a record's hand-written included_prs are
 recorded even when none of the rules above match (for a PR checked by hand to
 fix the issue, for example when its fix wording was edited out to keep the
 issue open); they must appear in the issue's timeline. A pull request is
-"ours" when its author also filed the issue. Its state is "open", "draft" (an open draft), "merged" or "closed".
+"ours" when its author filed the issue or is one of OUR_ACCOUNTS (the GitHub
+accounts that file issues and open pull requests for Holdout, all public
+members of the holdout-cc organisation). Its state is "open", "draft" (an open draft), "merged" or "closed".
 
 partial_fix_prs is hand-written only and never detected: the URLs of pull
 requests checked by hand to fix part of the issue while the maintainers keep
@@ -43,6 +45,17 @@ the issue's timeline. A partial-fix pull request is never a fix pull request:
 it never makes the status fixed and never counts as an open fix PR. The
 README table and the finding's status line show it, for example
 "acknowledged; partial fix merged (#212, ours), issue still open upstream".
+
+Pull requests in private repositories are never recorded, so a token that can see
+private repositories gives the same result as the workflow's token.
+
+issue_unavailable is hand-written only: a short note, set when an issue can no
+longer be read (for example because the repository disabled issues). For such a
+record a read failure is not an error: the issue's own fields keep their
+last-read values, the recorded fix pull requests and the hand-written
+included_prs and partial_fix_prs are re-read by URL, and the README table and
+the finding's status line say the issue is no longer public. A record without
+it still fails the run when its issue cannot be read.
 
 maintainer_engaged is true only when someone with owner, member or
 collaborator access (not a bot and not us) commented on the issue, or
@@ -75,22 +88,32 @@ DATA = ROOT / "findings.json"
 ISSUES = ROOT / "issues.txt"
 
 MAINTAINER = {"OWNER", "MEMBER", "COLLABORATOR"}
+OUR_ACCOUNTS = frozenset({"jimmy-holdout", "mila-holdout"})
 PATTERNS_URL = "https://github.com/holdout-cc/reward-hack-patterns/tree/main/patterns/"
 SEVERITIES = ("high", "medium", "low")
 ISSUE_URL = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+)/issues/(\d+)/?$")
 FIELDS = ("org", "repo", "number", "url", "title", "environment", "pattern_tags", "pattern_slugs",
           "severity", "filed", "state", "state_reason", "status", "fix_prs", "maintainer_engaged",
           "finding_folder", "needs_writeup", "excluded_prs", "included_prs", "closed_without_fix",
-          "partial_fix_prs")
+          "partial_fix_prs", "issue_unavailable")
 
-QUERY = """
+PR_FRAGMENT = """
 fragment PR on PullRequest {
-  url number state merged isDraft title body
+  url number state merged isDraft title body authorAssociation
   author { login }
-  repository { nameWithOwner }
+  repository { nameWithOwner isPrivate }
   reviews(first: 100) { nodes { authorAssociation author { login __typename } } }
   comments(first: 100) { nodes { authorAssociation author { login __typename } } }
 }
+"""
+
+PR_QUERY = PR_FRAGMENT + """
+query($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) { pullRequest(number: $number) { ...PR } }
+}
+"""
+
+QUERY = PR_FRAGMENT + """
 query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     issue(number: $number) {
@@ -115,19 +138,41 @@ query($owner: String!, $name: String!, $number: Int!) {
 
 # ---------------------------------------------------------------- GitHub
 
-def fetch(org, repo, number):
+def graphql(query, org, repo, number, field):
+    """Run a read-only GraphQL query through `gh` and return repository.<field>."""
     proc = subprocess.run(
-        ["gh", "api", "graphql", "-f", f"query={QUERY}",
+        ["gh", "api", "graphql", "-f", f"query={query}",
          "-f", f"owner={org}", "-f", f"name={repo}", "-F", f"number={number}"],
         capture_output=True,
     )
     if proc.returncode:
         raise RuntimeError(proc.stderr.decode("utf-8", "replace").strip() or f"gh exited {proc.returncode}")
     data = json.loads(proc.stdout.decode("utf-8"))
-    issue = ((data.get("data") or {}).get("repository") or {}).get("issue")
-    if not issue:
-        raise RuntimeError(json.dumps(data.get("errors") or "issue not found"))
-    return issue
+    node = ((data.get("data") or {}).get("repository") or {}).get(field)
+    if not node:
+        raise RuntimeError(json.dumps(data.get("errors") or f"{field} not found"))
+    return node
+
+
+def fetch(org, repo, number):
+    return graphql(QUERY, org, repo, number, "issue")
+
+
+PR_URL = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+)/pull/(\d+)/?$")
+
+
+def fetch_pr(url):
+    m = PR_URL.match(url)
+    if not m:
+        raise RuntimeError(f"not a GitHub pull request URL: {url}")
+    return graphql(PR_QUERY, m.group(1), m.group(2), int(m.group(3)), "pullRequest")
+
+
+def is_private(pr):
+    """Pull requests in private repositories are never recorded: findings.json is public, and a
+    token that can see private repositories (a maintainer running the script locally) must give
+    the same result as the workflow's token, which cannot."""
+    return bool((pr.get("repository") or {}).get("isPrivate"))
 
 
 def is_bot(actor):
@@ -182,6 +227,7 @@ def pr_record(pr, ours):
         "url": pr["url"],
         "number": pr["number"],
         "is_ours": author in ours,
+        "by_maintainer": author not in ours and pr.get("authorAssociation") in MAINTAINER,
         "state": pr_state(pr),
         "merged": bool(pr["merged"]),
         "draft": bool(pr.get("isDraft")),
@@ -196,13 +242,15 @@ def fix_prs(issue, ours, excluded=(), included=(), partial=()):
     keyword = set()  # a cross-reference that will close the issue
     linked = {}     # url -> link state after the last connected/disconnected event
     for pr in issue["closedByPullRequestsReferences"]["nodes"]:
+        if is_private(pr):
+            continue
         found[pr["url"]] = pr
         closing.add(pr["url"])
     for ev in issue["timelineItems"]["nodes"]:  # oldest first, so a later event wins
         kind = ev["__typename"]
         if kind == "ConnectedEvent":
             pr = ev.get("subject") or {}
-            if pr.get("number"):
+            if pr.get("number") and not is_private(pr):
                 found.setdefault(pr["url"], pr)
                 linked[pr["url"]] = True
         elif kind == "DisconnectedEvent":
@@ -211,7 +259,7 @@ def fix_prs(issue, ours, excluded=(), included=(), partial=()):
                 linked[url] = False
         elif kind == "CrossReferencedEvent":
             pr = ev.get("source") or {}
-            if pr.get("number"):
+            if pr.get("number") and not is_private(pr):
                 found.setdefault(pr["url"], pr)
                 if ev.get("willCloseTarget"):
                     keyword.add(pr["url"])
@@ -248,7 +296,7 @@ def partial_fixes(rec, found, ours):
             out.append(entry)  # keep the last known state
         else:
             out.append({"url": url, "number": int(url.rstrip("/").rsplit("/", 1)[1]), "is_ours": False,
-                        "state": "unknown", "merged": False, "draft": False})
+                        "by_maintainer": False, "state": "unknown", "merged": False, "draft": False})
     return sorted(out, key=lambda pr: pr["number"])
 
 
@@ -260,7 +308,7 @@ def refresh(rec, issue):
     rec["filed"] = issue["createdAt"][:10]
     rec["state"] = issue["state"].lower()
     rec["state_reason"] = issue["stateReason"].lower() if issue.get("stateReason") else None
-    ours = {(issue.get("author") or {}).get("login")} - {None}
+    ours = ({(issue.get("author") or {}).get("login")} - {None}) | OUR_ACCOUNTS
     included = set(rec.get("included_prs") or [])
     partial = {partial_url(e) for e in rec.get("partial_fix_prs") or []}
     rec["fix_prs"], pr_nodes, found = fix_prs(issue, ours, set(rec.get("excluded_prs") or []), included, partial)
@@ -272,6 +320,33 @@ def refresh(rec, issue):
     rec["maintainer_engaged"] = maintainer_in(issue["comments"]["nodes"], ours) or any(
         maintainer_in(pr["comments"]["nodes"], ours) or maintainer_in(pr["reviews"]["nodes"], ours)
         for pr in pr_nodes)
+    rec["status"] = status_of(rec)
+
+
+def refresh_unavailable(rec, ours, fetch_pr=fetch_pr):
+    """Refresh a record whose issue can no longer be read (hand-set issue_unavailable).
+
+    The issue's own fields (title, state, state reason, filing date) keep their last-read values.
+    Its fix pull requests are the ones last recorded plus the hand-written included_prs, minus
+    excluded_prs; partial_fix_prs are the hand-written ones. Each is re-read by URL. A maintainer
+    comment or review on a fix pull request still counts as engagement, and earlier engagement is kept.
+    """
+    excluded = set(rec.get("excluded_prs") or [])
+    partial = [partial_url(e) for e in rec.get("partial_fix_prs") or []]
+    fix_urls = []
+    for url in [pr["url"] for pr in rec.get("fix_prs") or []] + list(rec.get("included_prs") or []):
+        number = int(PR_URL.match(url).group(3)) if PR_URL.match(url) else None
+        if url in fix_urls or url in excluded or number in excluded or url in partial:
+            continue
+        fix_urls.append(url)
+    nodes = [pr for pr in (fetch_pr(url) for url in fix_urls) if not is_private(pr)]
+    nodes.sort(key=lambda pr: pr["number"])
+    rec["fix_prs"] = [pr_record(pr, ours) for pr in nodes]
+    rec["partial_fix_prs"] = sorted((pr_record(pr, ours) for pr in (fetch_pr(url) for url in partial)
+                                     if not is_private(pr)), key=lambda pr: pr["number"])
+    rec["maintainer_engaged"] = bool(rec.get("maintainer_engaged")) or any(
+        maintainer_in(pr["comments"]["nodes"], ours) or maintainer_in(pr["reviews"]["nodes"], ours)
+        for pr in nodes)
     rec["status"] = status_of(rec)
 
 
@@ -294,7 +369,8 @@ def stub(url):
             "environment": None, "pattern_tags": [], "pattern_slugs": [], "severity": None,
             "filed": None, "state": None, "state_reason": None, "status": None, "fix_prs": [],
             "maintainer_engaged": False, "finding_folder": None, "needs_writeup": True,
-            "excluded_prs": [], "included_prs": [], "closed_without_fix": False, "partial_fix_prs": []}
+            "excluded_prs": [], "included_prs": [], "closed_without_fix": False, "partial_fix_prs": [],
+            "issue_unavailable": None}
 
 
 def read_issue_list():
@@ -345,9 +421,13 @@ def sort_key(rec):
 
 # ---------------------------------------------------------------- rendering
 
+def author_kind(pr):
+    """'ours', 'maintainer' (the author has owner, member or collaborator access) or 'community'."""
+    return "ours" if pr["is_ours"] else "maintainer" if pr.get("by_maintainer") else "community"
+
+
 def pr_label(pr):
-    who = "ours" if pr["is_ours"] else "community"
-    return f"[#{pr['number']}]({pr['url']}) ({who}, {pr['state']})"
+    return f"[#{pr['number']}]({pr['url']}) ({author_kind(pr)}, {pr['state']})"
 
 
 def table(records):
@@ -364,9 +444,33 @@ def table(records):
             pattern = "—"
         prs = "<br>".join([pr_label(pr) for pr in r["fix_prs"]]
                           + [partial_label(pr) for pr in r["partial_fix_prs"]]) or "—"
+        issue = f"[#{r['number']}]({r['url']})" + (" (no longer public)" if r.get("issue_unavailable") else "")
         rows.append(f"| {r['org']}/{r['repo']} | {env} | {pattern} | {r['severity'] or '—'} "
-                    f"| [#{r['number']}]({r['url']}) | {r['status']} | {prs} |")
+                    f"| {issue} | {r['status']} | {prs} |")
     return "\n".join(rows)
+
+
+def fixed_list(records):
+    """One line per fixed issue, with its merged fix pull requests, then one per issue with a
+    merged partial fix."""
+    lines = []
+    for r in records:
+        merged = [pr for pr in r["fix_prs"] if pr["merged"]]
+        partial = [pr for pr in r["partial_fix_prs"] if pr["merged"]]
+        env = r["environment"] or "write-up pending"
+        if r.get("finding_folder"):
+            env = f"[{env}]({r['finding_folder']})"
+        issue = f"[{r['org']}/{r['repo']}#{r['number']}]({r['url']})"
+        gone = " The issue is no longer public." if r.get("issue_unavailable") else ""
+        by = ", ".join(f"{author_kind(pr).replace('ours', 'our')} PR [#{pr['number']}]({pr['url']})" for pr in merged)
+        if r["status"] == "fixed":
+            how = f"fixed by {by}" if merged else "closed upstream as completed"
+            lines.append(f"- {issue}, {env}: {how}.{gone}")
+        elif partial:
+            parts = ", ".join(f"{author_kind(pr).replace('ours', 'our')} PR [#{pr['number']}]({pr['url']})"
+                              for pr in partial)
+            lines.append(f"- {issue}, {env}: partly fixed by {parts}; the issue is still {r['state']} upstream.{gone}")
+    return "\n".join(lines) if lines else "None yet."
 
 
 def day(iso):
@@ -419,8 +523,7 @@ def replace_block(text, name, content):
 
 
 def partial_label(pr):
-    who = "ours" if pr["is_ours"] else "community"
-    return f"[#{pr['number']}]({pr['url']}) ({who}, {pr['state']}, partial fix)"
+    return f"[#{pr['number']}]({pr['url']}) ({author_kind(pr)}, {pr['state']}, partial fix)"
 
 
 def partial_text(rec):
@@ -428,7 +531,7 @@ def partial_text(rec):
     if not rec["partial_fix_prs"]:
         return ""
     text = ", ".join(f"partial fix {pr['state']} ([#{pr['number']}]({pr['url']}), "
-                     f"{'ours' if pr['is_ours'] else 'community'})" for pr in rec["partial_fix_prs"])
+                     f"{author_kind(pr)})" for pr in rec["partial_fix_prs"])
     return text + (", issue still open upstream" if rec["state"] == "open" else "")
 
 
@@ -438,7 +541,8 @@ def finding_status(rec, today):
         prs = "; fix PR " + ", ".join(pr_label(pr) for pr in rec["fix_prs"])
     else:
         prs = "" if partial else "; no fix PR yet"
-    return f"- Status (as of {today}): {rec['status']}" + (f"; {partial}" if partial else "") + prs
+    gone = f"; issue no longer public: {rec['issue_unavailable']}" if rec.get("issue_unavailable") else ""
+    return f"- Status (as of {today}): {rec['status']}" + (f"; {partial}" if partial else "") + prs + gone
 
 
 def write_file(path, text):
@@ -450,6 +554,21 @@ def write_file(path, text):
 def write(path, text):
     if path.read_text(encoding="utf-8") != text:
         write_file(path, text)
+
+
+def render_readme(text, records, t, today):
+    """README.md with every generated block replaced."""
+    text = replace_block(text, "counts", counts_sentence(records, t))
+    text = replace_block(text, "status", status_line(today, t))
+    text = replace_block(text, "fixed", "\n" + fixed_list(records) + "\n")
+    text = replace_block(text, "table", "\n" + table(records) + "\n")
+    return replace_block(text, "severity", severity_sentence(t))
+
+
+def render_finding(body, rec, today):
+    """A finding README with its status line replaced, or None when it has no status line."""
+    new, n = re.subn(r"^- Status\b.*$", lambda m: finding_status(rec, today), body, count=1, flags=re.M)
+    return new if n else None
 
 
 # ---------------------------------------------------------------- main
@@ -476,18 +595,39 @@ def main():
         by_url[canonical] = rec
         print(f"new issue, needs a write-up: {canonical}")
 
+    issues, unreadable = {}, {}
     for rec in records:
         try:
-            refresh(rec, fetch(rec["org"], rec["repo"], rec["number"]))
+            issues[rec["url"]] = fetch(rec["org"], rec["repo"], rec["number"])
+        except RuntimeError as err:
+            unreadable[rec["url"]] = err
+    # Every issue listed here was filed by us, so the authors of the readable ones, with
+    # OUR_ACCOUNTS, say which pull requests are ours on an issue that can no longer be read.
+    ours = ({(issue.get("author") or {}).get("login") for issue in issues.values()} - {None}) | OUR_ACCOUNTS
+
+    for rec in records:
+        issue = issues.get(rec["url"])
+        try:
+            if issue is not None:
+                if rec.get("issue_unavailable"):
+                    print(f"warning: {rec['url']} can be read again; remove its issue_unavailable",
+                          file=sys.stderr)
+                refresh(rec, issue)
+            elif rec.get("issue_unavailable") and ours:
+                refresh_unavailable(rec, ours)
+            else:
+                failed.append(f"{rec['url']}: {unreadable[rec['url']]}")
+                continue
         except RuntimeError as err:
             failed.append(f"{rec['url']}: {err}")
             continue
-        prs = ", ".join(f"#{p['number']} ({'ours' if p['is_ours'] else 'community'}, {p['state']})"
+        prs = ", ".join(f"#{p['number']} ({author_kind(p)}, {p['state']})"
                         for p in rec["fix_prs"]) or "no PR"
         if rec["partial_fix_prs"]:
-            prs += "; partial fix " + ", ".join(f"#{p['number']} ({'ours' if p['is_ours'] else 'community'}, {p['state']})"
+            prs += "; partial fix " + ", ".join(f"#{p['number']} ({author_kind(p)}, {p['state']})"
                                                 for p in rec["partial_fix_prs"])
-        print(f"{rec['org']}/{rec['repo']}#{rec['number']}: {rec['status']}; {prs}")
+        gone = " (issue no longer readable; last-read issue state kept)" if issue is None else ""
+        print(f"{rec['org']}/{rec['repo']}#{rec['number']}: {rec['status']}; {prs}{gone}")
 
     if failed:
         print("\n".join(["could not read:"] + failed), file=sys.stderr)
@@ -502,6 +642,7 @@ def main():
         rec["included_prs"] = rec["included_prs"] or []
         rec["partial_fix_prs"] = rec["partial_fix_prs"] or []
         rec["closed_without_fix"] = bool(rec["closed_without_fix"])
+        rec["issue_unavailable"] = rec["issue_unavailable"] or None
     t = totals(records)
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     today = now.date().isoformat()
@@ -509,21 +650,16 @@ def main():
     write_file(DATA, json.dumps({"generated_at": now.isoformat().replace("+00:00", "Z"), "totals": t,
                                  "issues": records}, indent=2, ensure_ascii=False) + "\n")
 
-    text = README.read_text(encoding="utf-8")
-    text = replace_block(text, "counts", counts_sentence(records, t))
-    text = replace_block(text, "status", status_line(today, t))
-    text = replace_block(text, "table", "\n" + table(records) + "\n")
-    text = replace_block(text, "severity", severity_sentence(t))
-    write(README, text)
+    write(README, render_readme(README.read_text(encoding="utf-8"), records, t, today))
 
     for rec in records:
         if not rec["finding_folder"]:
             continue
         readme = ROOT / rec["finding_folder"] / "README.md"
-        body = readme.read_text(encoding="utf-8")
-        new, n = re.subn(r"^- Status\b.*$", finding_status(rec, today), body, count=1, flags=re.M)
-        if not n:
+        new = render_finding(readme.read_text(encoding="utf-8"), rec, today)
+        if new is None:
             print(f"warning: no '- Status' line in {readme.relative_to(ROOT)}", file=sys.stderr)
+            continue
         write(readme, new)
 
     print(status_line(today, t))

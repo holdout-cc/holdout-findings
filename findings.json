@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-17T18:36:17Z",
+  "generated_at": "2026-11-30T00:34:20Z",
   "totals": {
     "filed": 27,
-    "fixed": 6,
+    "fixed": 7,
     "with_open_pr": 12,
-    "with_open_pr_ours": 3,
-    "no_pr": 9,
+    "with_open_pr_ours": 4,
+    "no_pr": 8,
     "maintainer_engaged": 8,
     "needs_writeup": 0,
     "repos": 20,
@@ -16,9 +16,9 @@
       "low": 1
     },
     "by_status": {
-      "open": 19,
+      "open": 18,
       "acknowledged": 1,
-      "fixed": 6,
+      "fixed": 7,
       "closed": 1
     }
   },
@@ -47,6 +47,7 @@
           "url": "https://github.com/braintrustdata/autoevals/pull/252",
           "number": 252,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -58,7 +59,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "GeneralReasoning",
@@ -86,7 +88,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "Handshake-AI-Research",
@@ -106,15 +109,28 @@
       "filed": "2026-10-22",
       "state": "open",
       "state_reason": null,
-      "status": "open",
-      "fix_prs": [],
+      "status": "fixed",
+      "fix_prs": [
+        {
+          "url": "https://github.com/Handshake-AI-Research/ATLAS-Finance/pull/22",
+          "number": 22,
+          "is_ours": false,
+          "by_maintainer": true,
+          "state": "merged",
+          "merged": true,
+          "draft": false
+        }
+      ],
       "maintainer_engaged": false,
       "finding_folder": "findings/Handshake-AI-Research__ATLAS-Finance__skipped-critical-criteria/",
       "needs_writeup": false,
       "excluded_prs": [],
-      "included_prs": [],
+      "included_prs": [
+        "https://github.com/Handshake-AI-Research/ATLAS-Finance/pull/22"
+      ],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": "the repository disabled issues between 2026-11-22 and 2026-11-23; issue state as last read on 2026-11-22"
     },
     {
       "org": "Handshake-AI-Research",
@@ -139,7 +155,8 @@
         {
           "url": "https://github.com/Handshake-AI-Research/gandalf-the-grader/pull/48",
           "number": 48,
-          "is_ours": false,
+          "is_ours": true,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -151,7 +168,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "hud-evals",
@@ -180,6 +198,7 @@
           "url": "https://github.com/hud-evals/hud-python/pull/739",
           "number": 739,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "closed",
           "merged": false,
           "draft": false
@@ -188,6 +207,7 @@
           "url": "https://github.com/hud-evals/hud-python/pull/745",
           "number": 745,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "closed",
           "merged": false,
           "draft": false
@@ -196,6 +216,7 @@
           "url": "https://github.com/hud-evals/hud-python/pull/791",
           "number": 791,
           "is_ours": false,
+          "by_maintainer": true,
           "state": "merged",
           "merged": true,
           "draft": false
@@ -207,7 +228,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "hud-evals",
@@ -232,6 +254,7 @@
           "url": "https://github.com/hud-evals/hud-python/pull/740",
           "number": 740,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "closed",
           "merged": false,
           "draft": false
@@ -240,6 +263,7 @@
           "url": "https://github.com/hud-evals/hud-python/pull/758",
           "number": 758,
           "is_ours": false,
+          "by_maintainer": true,
           "state": "merged",
           "merged": true,
           "draft": false
@@ -251,7 +275,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "huggingface",
@@ -287,11 +312,13 @@
           "url": "https://github.com/huggingface/Repo2RLEnv/pull/212",
           "number": 212,
           "is_ours": true,
+          "by_maintainer": false,
           "state": "merged",
           "merged": true,
           "draft": false
         }
-      ]
+      ],
+      "issue_unavailable": null
     },
     {
       "org": "langchain-ai",
@@ -316,6 +343,7 @@
           "url": "https://github.com/langchain-ai/openevals/pull/296",
           "number": 296,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -327,7 +355,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "METR",
@@ -352,6 +381,7 @@
           "url": "https://github.com/METR/inspect-agents/pull/181",
           "number": 181,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -363,7 +393,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -390,7 +421,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -415,6 +447,7 @@
           "url": "https://github.com/NVIDIA-NeMo/Gym/pull/4946",
           "number": 4946,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -426,7 +459,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -451,6 +485,7 @@
           "url": "https://github.com/NVIDIA-NeMo/Gym/pull/5012",
           "number": 5012,
           "is_ours": true,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -462,7 +497,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -487,6 +523,7 @@
           "url": "https://github.com/NVIDIA-NeMo/RL/pull/4872",
           "number": 4872,
           "is_ours": true,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -498,7 +535,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "openai",
@@ -523,6 +561,7 @@
           "url": "https://github.com/openai/human-eval/pull/72",
           "number": 72,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -534,7 +573,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "openenv",
@@ -559,6 +599,7 @@
           "url": "https://github.com/openenv/OpenEnv/pull/1477",
           "number": 1477,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "merged",
           "merged": true,
           "draft": false
@@ -570,7 +611,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "ORO-AI",
@@ -597,7 +639,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "PrimeIntellect-ai",
@@ -623,6 +666,7 @@
           "url": "https://github.com/PrimeIntellect-ai/verifiers/pull/2965",
           "number": 2965,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -634,7 +678,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "PrimeIntellect-ai",
@@ -660,6 +705,7 @@
           "url": "https://github.com/PrimeIntellect-ai/verifiers/pull/2958",
           "number": 2958,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -673,7 +719,8 @@
       ],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "scaleapi",
@@ -699,6 +746,7 @@
           "url": "https://github.com/scaleapi/agentenv-framework/pull/310",
           "number": 310,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "merged",
           "merged": true,
           "draft": false
@@ -710,7 +758,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "scaleapi",
@@ -735,6 +784,7 @@
           "url": "https://github.com/scaleapi/rsi-benchmark/pull/117",
           "number": 117,
           "is_ours": true,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -746,7 +796,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "scaleapi",
@@ -774,7 +825,18 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [
+        {
+          "url": "https://github.com/scaleapi/rsi-benchmark/pull/116",
+          "number": 116,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "issue_unavailable": null
     },
     {
       "org": "sierra-research",
@@ -799,6 +861,7 @@
           "url": "https://github.com/sierra-research/tau2-bench/pull/674",
           "number": 674,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "open",
           "merged": false,
           "draft": false
@@ -810,7 +873,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "Toloka",
@@ -839,7 +903,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "Toloka",
@@ -866,7 +931,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "UiPath",
@@ -892,6 +958,7 @@
           "url": "https://github.com/UiPath/coder_eval/pull/237",
           "number": 237,
           "is_ours": true,
+          "by_maintainer": false,
           "state": "merged",
           "merged": true,
           "draft": false
@@ -903,7 +970,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "UiPath",
@@ -930,6 +998,7 @@
           "url": "https://github.com/UiPath/coder_eval/pull/243",
           "number": 243,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "closed",
           "merged": false,
           "draft": false
@@ -938,6 +1007,7 @@
           "url": "https://github.com/UiPath/coder_eval/pull/260",
           "number": 260,
           "is_ours": false,
+          "by_maintainer": true,
           "state": "merged",
           "merged": true,
           "draft": false
@@ -949,7 +1019,8 @@
       "excluded_prs": [],
       "included_prs": [],
       "closed_without_fix": false,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     },
     {
       "org": "verl-project",
@@ -975,6 +1046,7 @@
           "url": "https://github.com/verl-project/verl/pull/8347",
           "number": 8347,
           "is_ours": true,
+          "by_maintainer": false,
           "state": "closed",
           "merged": false,
           "draft": false
@@ -983,6 +1055,7 @@
           "url": "https://github.com/verl-project/verl/pull/8385",
           "number": 8385,
           "is_ours": false,
+          "by_maintainer": false,
           "state": "closed",
           "merged": false,
           "draft": true
@@ -996,7 +1069,8 @@
       ],
       "included_prs": [],
       "closed_without_fix": true,
-      "partial_fix_prs": []
+      "partial_fix_prs": [],
+      "issue_unavailable": null
     }
   ]
 }
