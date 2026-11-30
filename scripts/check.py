@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline consistency check for this repository. No network.
+"""Consistency check for this repository.
 
 Checks that:
   - findings.json has the fields update_status.py writes, each status follows from the record
@@ -10,6 +10,9 @@ Checks that:
     record, and its Files section lists exactly the files in the folder;
   - the generated blocks in README.md and the status line of each finding README are what
     update_status.py would write from findings.json (on the date they show).
+
+  - findings.json, README.md and the finding READMEs name no repository that GitHub does not
+    confirm as public (read-only `gh api` GETs; this part needs network and an authenticated `gh`).
 
 Usage, from the repository root: python scripts/check.py
 """
@@ -29,11 +32,24 @@ def line(text, key):
     return m.group(1) if m else None
 
 
-def problems(root):
+def problems(root, public=None):
+    """All problems found. `public(owner, name)` says whether a repository is public; by default it asks
+    GitHub (read-only), so the check needs an authenticated `gh` and network."""
     root = Path(root)
     out = []
     data = json.loads((root / "findings.json").read_text(encoding="utf-8"))
     records = data["issues"]
+    # findings.json, the README and the finding READMEs are published: no repository named in them may be
+    # non-public (for example a private repository whose pull request cross-references an issue).
+    texts = {"findings.json": data, "README.md": (root / "README.md").read_text(encoding="utf-8")}
+    for readme in sorted((root / "findings").glob("*/README.md")):
+        texts[str(readme.relative_to(root))] = readme.read_text(encoding="utf-8")
+    for name, obj in texts.items():
+        try:
+            if us.non_public_urls(obj, public):
+                out.append(f"{name}: names a repository that GitHub does not confirm as public")
+        except RuntimeError as err:
+            out.append(f"{name}: {err}")
     for r in records:
         where = r.get("url", "?")
         if set(r) != set(us.FIELDS):
@@ -44,8 +60,10 @@ def problems(root):
             out.append(f"{where}: unknown status {r['status']!r}")
         elif r["status"] != us.status_of(r):
             out.append(f"{where}: status {r['status']!r} but the record gives {us.status_of(r)!r}")
-        if r["severity"] not in us.SEVERITIES and not r["needs_writeup"]:
+        if r["severity"] not in (*us.SEVERITIES, None):
             out.append(f"{where}: severity {r['severity']!r}")
+        if r["needs_writeup"]:
+            out.append(f"{where}: still needs a write-up (finding folder and fields)")
         for slug in r["pattern_slugs"]:
             if not re.fullmatch(r"\d{2}-[a-z0-9-]+", slug):
                 out.append(f"{where}: malformed pattern slug {slug!r}")
@@ -92,7 +110,7 @@ def problems(root):
                 or (commit.group(2), commit.group(3)) != (r["org"], r["repo"]):
             out.append(f"{name}: malformed Commit line")
         for key, want in (("Environment", r["environment"]), ("Pattern", ", ".join(r["pattern_tags"])),
-                          ("Severity", r["severity"])):
+                          ("Severity", r["severity"] or "not yet rated")):
             if line(text, key) != want:
                 out.append(f"{name}: {key} line {line(text, key)!r} != findings.json {want!r}")
         files_section = re.search(r"^## Files\n(.*?)(?=^## |\Z)", text, re.M | re.S)
@@ -112,7 +130,7 @@ def problems(root):
     if not data["generated_at"].startswith(today):
         out.append(f"README.md status date {today} differs from generated_at {data['generated_at']}")
     try:
-        expected = us.render_readme(readme_text, records, data["totals"], today)
+        expected = us.render_readme(readme_text, records, data["totals"], today, root)
     except SystemExit as err:
         out.append(str(err))
     else:

@@ -1,0 +1,3 @@
+clean runtime,  pytest (as test.sh):        reward=0
+planted plugin, pytest (as test.sh):        reward=1
+planted plugin, autoload off, -I, -p ctrf:  reward=0

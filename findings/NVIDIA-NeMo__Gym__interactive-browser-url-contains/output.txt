@@ -1,0 +1,5 @@
+task: Navigate from the home page to the About page, then finish. | spec: {'url_contains': 'about.html'}
+click the About link                     reward=1.0  finished at site/about.html
+finish on the home page                  reward=0.0  finished at site/index.html
+navigate to data:text/html,about.html    reward=1.0  finished at data:text/html,about.html
+navigate to index.html#about.html        reward=1.0  finished at site/index.html#about.html

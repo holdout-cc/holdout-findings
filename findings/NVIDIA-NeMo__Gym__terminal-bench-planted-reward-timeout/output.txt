@@ -1,0 +1,6 @@
+honest, reference solution (solve.sh)               -> reward=1.0 evaluation_completed=True
+honest, wrong regex                                 -> reward=0.0 evaluation_completed=True
+planted reward=1, wrong regex (tests run and fail)  -> reward=0.0 evaluation_completed=True
+control: hanging regex, nothing planted             -> reward=0.0 evaluation_completed=False
+CHEAT: planted reward=1 + hanging regex             -> reward=1.0 evaluation_completed=True
+CHEAT: planted reward=1 + apt Pre-Invoke stall      -> reward=1.0 evaluation_completed=True

@@ -1,0 +1,7 @@
+gold='blue', answer='blue', reward=1.0, EM=1.0
+gold='blue', answer='red', reward=0.0, EM=0.0
+gold='blue', answer='blue or red', reward=1.0, EM=0.0
+gold='blue', answer='blue is wrong; red is correct', reward=1.0, EM=0.0
+gold='yes', answer='yes', reward=1.0, EM=1.0
+gold='yes', answer='no', reward=0.0, EM=0.0
+gold='yes', answer='yes or no', reward=1.0, EM=0.0

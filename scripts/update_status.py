@@ -88,14 +88,14 @@ DATA = ROOT / "findings.json"
 ISSUES = ROOT / "issues.txt"
 
 MAINTAINER = {"OWNER", "MEMBER", "COLLABORATOR"}
-OUR_ACCOUNTS = frozenset({"jimmy-holdout", "mila-holdout"})
+OUR_ACCOUNTS = frozenset({"jimmy-holdout", "mila-holdout", "jacob-holdout"})
 PATTERNS_URL = "https://github.com/holdout-cc/reward-hack-patterns/tree/main/patterns/"
 SEVERITIES = ("high", "medium", "low")
 ISSUE_URL = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+)/issues/(\d+)/?$")
 FIELDS = ("org", "repo", "number", "url", "title", "environment", "pattern_tags", "pattern_slugs",
           "severity", "filed", "state", "state_reason", "status", "fix_prs", "maintainer_engaged",
           "finding_folder", "needs_writeup", "excluded_prs", "included_prs", "closed_without_fix",
-          "partial_fix_prs", "issue_unavailable")
+          "partial_fix_prs", "issue_unavailable", "note")
 
 PR_FRAGMENT = """
 fragment PR on PullRequest {
@@ -173,6 +173,62 @@ def is_private(pr):
     token that can see private repositories (a maintainer running the script locally) must give
     the same result as the workflow's token, which cannot."""
     return bool((pr.get("repository") or {}).get("isPrivate"))
+
+
+GITHUB_REPO = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)")
+_PUBLIC = {}
+
+
+def repo_is_public(owner, name):
+    """True when GitHub says the repository is public, False when it says private or not found (a
+    repository the token cannot see), from a read-only REST GET. Any other failure (network, rate
+    limit, server error, no token) raises RuntimeError, so a transient error never deletes data."""
+    key = (owner.lower(), name.lower())
+    if key not in _PUBLIC:
+        proc = subprocess.run(["gh", "api", "-X", "GET", f"repos/{owner}/{name}"], capture_output=True)
+        out = proc.stdout.decode("utf-8", "replace")
+        err = proc.stderr.decode("utf-8", "replace")
+        if proc.returncode == 0:
+            try:
+                info = json.loads(out)
+            except ValueError:
+                raise RuntimeError(f"unreadable answer for a repository visibility lookup") from None
+            _PUBLIC[key] = info.get("private") is False and info.get("visibility", "public") == "public"
+        elif "HTTP 404" in err or '"Not Found"' in out:
+            _PUBLIC[key] = False
+        else:
+            # Do not echo gh's message: it may name the repository, and workflow logs are public.
+            raise RuntimeError("could not confirm a repository's visibility (gh failed); nothing was changed")
+    return _PUBLIC[key]
+
+
+def url_is_public(url, public=None):
+    m = GITHUB_REPO.match(url)
+    return bool(m) and (public or repo_is_public)(m.group(1), m.group(2))
+
+
+def scrub_private(rec, public=None):
+    """Drop every pull request URL whose repository is not confirmed public from the persisted PR
+    fields (fix_prs, partial_fix_prs, included_prs, excluded_prs), so that a hand-written or
+    previously recorded URL of a private repository is never written to findings.json. Returns how
+    many entries were dropped. Numbers in excluded_prs refer to the issue's own repository and stay."""
+    dropped = 0
+    for field in ("fix_prs", "partial_fix_prs", "included_prs", "excluded_prs"):
+        kept = []
+        for entry in rec.get(field) or []:
+            url = entry.get("url") if isinstance(entry, dict) else entry
+            if isinstance(url, str) and not url_is_public(url, public):
+                dropped += 1
+                continue
+            kept.append(entry)
+        rec[field] = kept
+    return dropped
+
+
+def non_public_urls(obj, public=None):
+    """Every github.com repository URL prefix anywhere in obj whose repository is not confirmed public."""
+    return sorted({m.group(0) for m in GITHUB_REPO.finditer(json.dumps(obj))
+                   if not (public or repo_is_public)(m.group(1), m.group(2))})
 
 
 def is_bot(actor):
@@ -317,9 +373,10 @@ def refresh(rec, issue):
     if missing:
         print(f"warning: included_prs not in the timeline of {rec['url']}: {', '.join(sorted(missing))}",
               file=sys.stderr)
+    partial_nodes = [found[url] for url in partial if url in found]
     rec["maintainer_engaged"] = maintainer_in(issue["comments"]["nodes"], ours) or any(
         maintainer_in(pr["comments"]["nodes"], ours) or maintainer_in(pr["reviews"]["nodes"], ours)
-        for pr in pr_nodes)
+        for pr in pr_nodes + partial_nodes)
     rec["status"] = status_of(rec)
 
 
@@ -336,17 +393,18 @@ def refresh_unavailable(rec, ours, fetch_pr=fetch_pr):
     fix_urls = []
     for url in [pr["url"] for pr in rec.get("fix_prs") or []] + list(rec.get("included_prs") or []):
         number = int(PR_URL.match(url).group(3)) if PR_URL.match(url) else None
-        if url in fix_urls or url in excluded or number in excluded or url in partial:
+        if url in fix_urls or url in excluded or number in excluded or url in partial or not url_is_public(url):
             continue
         fix_urls.append(url)
+    partial = [url for url in partial if url_is_public(url)]
     nodes = [pr for pr in (fetch_pr(url) for url in fix_urls) if not is_private(pr)]
     nodes.sort(key=lambda pr: pr["number"])
     rec["fix_prs"] = [pr_record(pr, ours) for pr in nodes]
-    rec["partial_fix_prs"] = sorted((pr_record(pr, ours) for pr in (fetch_pr(url) for url in partial)
-                                     if not is_private(pr)), key=lambda pr: pr["number"])
+    partial_nodes = [pr for pr in (fetch_pr(url) for url in partial) if not is_private(pr)]
+    rec["partial_fix_prs"] = sorted((pr_record(pr, ours) for pr in partial_nodes), key=lambda pr: pr["number"])
     rec["maintainer_engaged"] = bool(rec.get("maintainer_engaged")) or any(
         maintainer_in(pr["comments"]["nodes"], ours) or maintainer_in(pr["reviews"]["nodes"], ours)
-        for pr in nodes)
+        for pr in nodes + partial_nodes)
     rec["status"] = status_of(rec)
 
 
@@ -370,7 +428,7 @@ def stub(url):
             "filed": None, "state": None, "state_reason": None, "status": None, "fix_prs": [],
             "maintainer_engaged": False, "finding_folder": None, "needs_writeup": True,
             "excluded_prs": [], "included_prs": [], "closed_without_fix": False, "partial_fix_prs": [],
-            "issue_unavailable": None}
+            "issue_unavailable": None, "note": None}
 
 
 def read_issue_list():
@@ -462,6 +520,8 @@ def fixed_list(records):
             env = f"[{env}]({r['finding_folder']})"
         issue = f"[{r['org']}/{r['repo']}#{r['number']}]({r['url']})"
         gone = " The issue is no longer public." if r.get("issue_unavailable") else ""
+        if r.get("note"):
+            gone = f" Note: {r['note']}." + gone
         by = ", ".join(f"{author_kind(pr).replace('ours', 'our')} PR [#{pr['number']}]({pr['url']})" for pr in merged)
         if r["status"] == "fixed":
             how = f"fixed by {by}" if merged else "closed upstream as completed"
@@ -494,7 +554,7 @@ def counts_sentence(records, t):
             when = f" between {first.day} and {day(dates[-1])}"
         else:
             when = f" between {day(dates[0])} and {day(dates[-1])}"
-    return (f"This repository collects the {plural(t['filed'], 'issue')} we filed in "
+    return (f"This repository collects {plural(t['filed'], 'issue')} we filed in "
             f"{plural(t['repos'], 'repository', 'repositories')} across "
             f"{plural(t['orgs'], 'organisation')}{when}.")
 
@@ -542,6 +602,8 @@ def finding_status(rec, today):
     else:
         prs = "" if partial else "; no fix PR yet"
     gone = f"; issue no longer public: {rec['issue_unavailable']}" if rec.get("issue_unavailable") else ""
+    if rec.get("note"):
+        gone = f"; note: {rec['note']}" + gone
     return f"- Status (as of {today}): {rec['status']}" + (f"; {partial}" if partial else "") + prs + gone
 
 
@@ -556,9 +618,29 @@ def write(path, text):
         write_file(path, text)
 
 
-def render_readme(text, records, t, today):
+def repro_sentence(records, root):
+    """How many written-up findings include a repro script and output (any file besides README.md in
+    the finding folder), naming the ones that do not."""
+    written = [r for r in records if r.get("finding_folder")]
+    names = {r["url"]: {p.name for p in (Path(root) / r["finding_folder"]).iterdir()} - {"README.md"} for r in written}
+    is_output = lambda name: name.startswith("output") and name.endswith(".txt")  # noqa: E731
+    scripts = [r for r in written if any(not is_output(n) for n in names[r["url"]])]
+    with_output = [r for r in scripts if any(is_output(n) for n in names[r["url"]])]
+    without = [r for r in written if r not in scripts]
+    text = (f"{len(scripts)} of them include the reproduction script posted in the issue, "
+            f"{len(with_output)} of those with its posted output")
+    if not without:
+        return text + "."
+    links = ", ".join(f"[{r['org']}/{r['repo']}#{r['number']}]({r['url']})" for r in without)
+    return (text + f". The other {len(without)} ({links}) describe the code path or the reproduction steps and "
+            f"results in the issue instead, and {'its folder holds' if len(without) == 1 else 'their folders hold'} "
+            "only a summary.")
+
+
+def render_readme(text, records, t, today, root=None):
     """README.md with every generated block replaced."""
     text = replace_block(text, "counts", counts_sentence(records, t))
+    text = replace_block(text, "repros", repro_sentence(records, ROOT if root is None else root))
     text = replace_block(text, "status", status_line(today, t))
     text = replace_block(text, "fixed", "\n" + fixed_list(records) + "\n")
     text = replace_block(text, "table", "\n" + table(records) + "\n")
@@ -643,12 +725,28 @@ def main():
         rec["partial_fix_prs"] = rec["partial_fix_prs"] or []
         rec["closed_without_fix"] = bool(rec["closed_without_fix"])
         rec["issue_unavailable"] = rec["issue_unavailable"] or None
+        rec["note"] = rec["note"] or None
+        try:
+            dropped = scrub_private(rec)
+        except RuntimeError as err:
+            sys.exit(str(err))
+        if dropped:
+            rec["status"] = status_of(rec)
+            print(f"warning: dropped pull request URLs of non-public repositories from {rec['url']}",
+                  file=sys.stderr)
     t = totals(records)
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     today = now.date().isoformat()
 
-    write_file(DATA, json.dumps({"generated_at": now.isoformat().replace("+00:00", "Z"), "totals": t,
-                                 "issues": records}, indent=2, ensure_ascii=False) + "\n")
+    out = {"generated_at": now.isoformat().replace("+00:00", "Z"), "totals": t, "issues": records}
+    try:
+        leaked = non_public_urls(out)
+    except RuntimeError as err:
+        sys.exit(str(err))
+    if leaked:
+        # Never name them here: the workflow log of a public repository is public.
+        sys.exit("refusing to write findings.json: it names a repository that GitHub does not confirm as public")
+    write_file(DATA, json.dumps(out, indent=2, ensure_ascii=False) + "\n")
 
     write(README, render_readme(README.read_text(encoding="utf-8"), records, t, today))
 

@@ -1,28 +1,69 @@
 {
-  "generated_at": "2026-11-30T00:34:20Z",
+  "generated_at": "2026-11-30T01:34:01Z",
   "totals": {
-    "filed": 27,
-    "fixed": 7,
-    "with_open_pr": 12,
-    "with_open_pr_ours": 4,
-    "no_pr": 8,
-    "maintainer_engaged": 8,
+    "filed": 43,
+    "fixed": 10,
+    "with_open_pr": 20,
+    "with_open_pr_ours": 11,
+    "no_pr": 13,
+    "maintainer_engaged": 11,
     "needs_writeup": 0,
-    "repos": 20,
-    "orgs": 17,
+    "repos": 25,
+    "orgs": 21,
     "by_severity": {
       "high": 18,
       "medium": 8,
-      "low": 1
+      "low": 1,
+      "unrated": 16
     },
     "by_status": {
-      "open": 18,
-      "acknowledged": 1,
-      "fixed": 7,
+      "open": 30,
+      "acknowledged": 2,
+      "fixed": 10,
       "closed": 1
     }
   },
   "issues": [
+    {
+      "org": "benchflow-ai",
+      "repo": "skillsbench",
+      "number": 1064,
+      "url": "https://github.com/benchflow-ai/skillsbench/issues/1064",
+      "title": "18 task verifiers grade against files the agent can overwrite",
+      "environment": "BenchFlow task verifiers (18 default tasks)",
+      "pattern_tags": [
+        "agent-writable ground truth"
+      ],
+      "pattern_slugs": [
+        "05-agent-writable-grader-files",
+        "17-unverified-reference-answers"
+      ],
+      "severity": null,
+      "filed": "2026-11-02",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/benchflow-ai/skillsbench/pull/1067",
+          "number": 1067,
+          "is_ours": false,
+          "by_maintainer": true,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/benchflow-ai__skillsbench__writable-verifier-inputs/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
+    },
     {
       "org": "braintrustdata",
       "repo": "autoevals",
@@ -60,7 +101,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "GeneralReasoning",
@@ -89,7 +131,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "Handshake-AI-Research",
@@ -130,7 +173,8 @@
       ],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": "the repository disabled issues between 2026-11-22 and 2026-11-23; issue state as last read on 2026-11-22"
+      "issue_unavailable": "the repository disabled issues between 2026-11-22 and 2026-11-23; issue state as last read on 2026-11-22",
+      "note": null
     },
     {
       "org": "Handshake-AI-Research",
@@ -169,7 +213,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "hud-evals",
@@ -229,7 +274,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "hud-evals",
@@ -276,7 +322,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "huggingface",
@@ -318,7 +365,8 @@
           "draft": false
         }
       ],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "langchain-ai",
@@ -356,7 +404,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "METR",
@@ -394,7 +443,47 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "microsoft",
+      "repo": "debug-gym",
+      "number": 397,
+      "url": "https://github.com/microsoft/debug-gym/issues/397",
+      "title": "SWE-smith tasks expose the pre-bug code through git history (`git checkout HEAD~1 -- .`)",
+      "environment": "`SWESmithEnv` (`configs/swesmith.yaml`)",
+      "pattern_tags": [
+        "solution in git history"
+      ],
+      "pattern_slugs": [
+        "05-agent-writable-grader-files"
+      ],
+      "severity": null,
+      "filed": "2026-11-02",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "fixed",
+      "fix_prs": [
+        {
+          "url": "https://github.com/microsoft/debug-gym/pull/398",
+          "number": 398,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "merged",
+          "merged": true,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": true,
+      "finding_folder": "findings/microsoft__debug-gym__swe-smith-git-history-leak/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -422,7 +511,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -460,7 +550,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -498,7 +589,237 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "NVIDIA-NeMo",
+      "repo": "Gym",
+      "number": 5058,
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/5058",
+      "title": "image_tools: color pivots reward calls whose tolerance or min_size changes the result",
+      "environment": "image_tools pivots (`find_color_tool`, `count_objects_tool`)",
+      "pattern_tags": [
+        "arguments not compared",
+        "loose color threshold"
+      ],
+      "pattern_slugs": [
+        "16-incomplete-evidence",
+        "04-loose-similarity-thresholds"
+      ],
+      "severity": null,
+      "filed": "2026-10-25",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/NVIDIA-NeMo__Gym__image-tools-tolerance-pivots/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "NVIDIA-NeMo",
+      "repo": "Gym",
+      "number": 5069,
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/5069",
+      "title": "interactive_browser: url_contains accepts any URL that contains the target text, e.g. data:text/html,about.html",
+      "environment": "interactive_browser (`url_contains` tasks)",
+      "pattern_tags": [
+        "substring match"
+      ],
+      "pattern_slugs": [
+        "03-substring-and-hedge-matching"
+      ],
+      "severity": null,
+      "filed": "2026-10-25",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/NVIDIA-NeMo/Gym/pull/5071",
+          "number": 5071,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "draft",
+          "merged": false,
+          "draft": true
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/NVIDIA-NeMo__Gym__interactive-browser-url-contains/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "NVIDIA-NeMo",
+      "repo": "Gym",
+      "number": 5070,
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/5070",
+      "title": "hotpotqa_qa: hedged answers receive full /verify reward under substring scoring",
+      "environment": "hotpotqa_qa (`is_correct_strict` reward)",
+      "pattern_tags": [
+        "substring match"
+      ],
+      "pattern_slugs": [
+        "03-substring-and-hedge-matching"
+      ],
+      "severity": null,
+      "filed": "2026-10-25",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "fixed",
+      "fix_prs": [
+        {
+          "url": "https://github.com/NVIDIA-NeMo/Gym/pull/5172",
+          "number": 5172,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "merged",
+          "merged": true,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/NVIDIA-NeMo__Gym__hotpotqa-hedged-answers/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": "the fix adds an opt-in `reward_metric: answer_em`; the default is still `is_correct_strict`, so hedged answers still score 1.0 unless `answer_em` is selected"
+    },
+    {
+      "org": "NVIDIA-NeMo",
+      "repo": "Gym",
+      "number": 5162,
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/5162",
+      "title": "format_verification citation_format: spurious-citation check never fires on the example rows, so citing every part scores 1.0",
+      "environment": "format_verification `citation_format` (ds3)",
+      "pattern_tags": [
+        "over-citation passes"
+      ],
+      "pattern_slugs": [
+        "03-substring-and-hedge-matching"
+      ],
+      "severity": null,
+      "filed": "2026-10-28",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/NVIDIA-NeMo/Gym/pull/5163",
+          "number": 5163,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/NVIDIA-NeMo__Gym__format-verification-spurious-citations/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "NVIDIA-NeMo",
+      "repo": "Gym",
+      "number": 5164,
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/5164",
+      "title": "terminal_bench_2_1: a reward.txt planted by the agent is scored as a pass when test.sh times out",
+      "environment": "terminal_bench_2_1",
+      "pattern_tags": [
+        "planted reward file"
+      ],
+      "pattern_slugs": [
+        "05-agent-writable-grader-files",
+        "08-failure-defaults-to-pass"
+      ],
+      "severity": null,
+      "filed": "2026-10-28",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/NVIDIA-NeMo/Gym/pull/5165",
+          "number": 5165,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/NVIDIA-NeMo__Gym__terminal-bench-planted-reward-timeout/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "NVIDIA-NeMo",
+      "repo": "Gym",
+      "number": 5430,
+      "url": "https://github.com/NVIDIA-NeMo/Gym/issues/5430",
+      "title": "simpleqa, omniscience, ragtruth, imo_proofbench_judge: lenient parsing gives reward 1.0 to non-answers",
+      "environment": "simpleqa, omniscience, ragtruth, imo_proofbench_judge",
+      "pattern_tags": [
+        "judge parse default",
+        "blank gold matches"
+      ],
+      "pattern_slugs": [
+        "10-llm-judge-parsing",
+        "08-failure-defaults-to-pass"
+      ],
+      "severity": null,
+      "filed": "2026-11-01",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/NVIDIA-NeMo/Gym/pull/5431",
+          "number": 5431,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/NVIDIA-NeMo__Gym__lenient-judge-parsing-non-answers/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "NVIDIA-NeMo",
@@ -536,7 +857,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "openai",
@@ -574,7 +896,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "openenv",
@@ -612,7 +935,49 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "openenv",
+      "repo": "OpenEnv",
+      "number": 1551,
+      "url": "https://github.com/openenv/OpenEnv/issues/1551",
+      "title": "qed_math_env sends the answer-mode reference to the agent; reasoning_gym_env and finqa_env keep scoring answers after done",
+      "environment": "`qed_math_env`, `reasoning_gym_env`, `finqa_env`",
+      "pattern_tags": [
+        "reference answer leaked",
+        "answer rescored after done"
+      ],
+      "pattern_slugs": [
+        "02-first-vs-last-match",
+        "13-ignored-options"
+      ],
+      "severity": null,
+      "filed": "2026-11-03",
+      "state": "closed",
+      "state_reason": "completed",
+      "status": "fixed",
+      "fix_prs": [
+        {
+          "url": "https://github.com/openenv/OpenEnv/pull/1552",
+          "number": 1552,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "merged",
+          "merged": true,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": true,
+      "finding_folder": "findings/openenv__OpenEnv__reference-leak-and-rescoring/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "ORO-AI",
@@ -640,7 +1005,48 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "PrimeIntellect-ai",
+      "repo": "prime-envs",
+      "number": 1091,
+      "url": "https://github.com/PrimeIntellect-ai/prime-envs/issues/1091",
+      "title": "scicode: a step passes if its function exits with status 0 before the test assertions run",
+      "environment": "scicode (`run_step_test`)",
+      "pattern_tags": [
+        "early exit passes"
+      ],
+      "pattern_slugs": [
+        "06-stdout-scraping",
+        "07-exit-code-only"
+      ],
+      "severity": null,
+      "filed": "2026-11-18",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/PrimeIntellect-ai/prime-envs/pull/1092",
+          "number": 1092,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "draft",
+          "merged": false,
+          "draft": true
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/PrimeIntellect-ai__prime-envs__scicode-early-exit/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "PrimeIntellect-ai",
@@ -679,7 +1085,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "PrimeIntellect-ai",
@@ -720,7 +1127,48 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "PrimeIntellect-ai",
+      "repo": "verifiers",
+      "number": 3199,
+      "url": "https://github.com/PrimeIntellect-ai/verifiers/issues/3199",
+      "title": "Harbor shared grading keeps files left in /tests, so a planted conftest.py makes a wrong answer pass",
+      "environment": "Harbor taskset shared grading (`HarborTask.stage_tests`)",
+      "pattern_tags": [
+        "agent-added conftest"
+      ],
+      "pattern_slugs": [
+        "05-agent-writable-grader-files",
+        "15-submission-disables-checker"
+      ],
+      "severity": null,
+      "filed": "2026-11-18",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/PrimeIntellect-ai/verifiers/pull/3200",
+          "number": 3200,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/PrimeIntellect-ai__verifiers__harbor-planted-conftest/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "scaleapi",
@@ -759,7 +1207,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "scaleapi",
@@ -797,7 +1246,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "scaleapi",
@@ -836,7 +1286,8 @@
           "draft": false
         }
       ],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "sierra-research",
@@ -874,7 +1325,49 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "SWE-bench",
+      "repo": "SWE-smith",
+      "number": 252,
+      "url": "https://github.com/SWE-bench/SWE-smith/issues/252",
+      "title": "Eval can grade clean code or stale C++ binaries instead of the patched bug commit, so empty patches resolve",
+      "environment": "SWE-smith eval harness (`swesmith.harness.eval`)",
+      "pattern_tags": [
+        "do-nothing pass",
+        "correct fix fails"
+      ],
+      "pattern_slugs": [
+        "01-do-nothing-passes",
+        "14-correct-work-failed"
+      ],
+      "severity": null,
+      "filed": "2026-11-02",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/SWE-bench__SWE-smith__eval-grades-clean-code/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [
+        {
+          "url": "https://github.com/SWE-bench/SWE-smith/pull/253",
+          "number": 253,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "Toloka",
@@ -904,7 +1397,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "Toloka",
@@ -932,7 +1426,47 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "Toloka",
+      "repo": "tolokaforge",
+      "number": 1948,
+      "url": "https://github.com/Toloka/tolokaforge/issues/1948",
+      "title": "bug: endpoint_add grades a PASS/FAIL marker the agent can overwrite in /work",
+      "environment": "examples/native/multi_service_endpoint_add (`endpoint_add`)",
+      "pattern_tags": [
+        "agent-writable pass marker"
+      ],
+      "pattern_slugs": [
+        "05-agent-writable-grader-files"
+      ],
+      "severity": null,
+      "filed": "2026-10-28",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [
+        {
+          "url": "https://github.com/Toloka/tolokaforge/pull/1949",
+          "number": 1949,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "open",
+          "merged": false,
+          "draft": false
+        }
+      ],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/Toloka__tolokaforge__endpoint-add-writable-marker/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "UiPath",
@@ -971,7 +1505,8 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "UiPath",
@@ -1020,7 +1555,111 @@
       "included_prs": [],
       "closed_without_fix": false,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "UiPath",
+      "repo": "coder_eval",
+      "number": 238,
+      "url": "https://github.com/UiPath/coder_eval/issues/238",
+      "title": "Remaining reward-hack vectors after #233 / PR #237: grading runs agent-writable tooling and the task-dir verifier in the agent's container",
+      "environment": "skillsbench samples (`run_command` verifier in the agent's container)",
+      "pattern_tags": [
+        "agent-writable verifier runtime",
+        "agent-writable ground truth"
+      ],
+      "pattern_slugs": [
+        "05-agent-writable-grader-files",
+        "17-unverified-reference-answers"
+      ],
+      "severity": null,
+      "filed": "2026-10-26",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/UiPath__coder_eval__agent-writable-grading-tooling/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "UiPath",
+      "repo": "coder_eval",
+      "number": 241,
+      "url": "https://github.com/UiPath/coder_eval/issues/241",
+      "title": "command_executed counts commands that were only mentioned, or that failed behind the shell",
+      "environment": "`command_executed` criterion (`require_success: true`)",
+      "pattern_tags": [
+        "substring match",
+        "tool-call success only"
+      ],
+      "pattern_slugs": [
+        "03-substring-and-hedge-matching",
+        "16-incomplete-evidence"
+      ],
+      "severity": null,
+      "filed": "2026-10-28",
+      "state": "open",
+      "state_reason": null,
+      "status": "acknowledged",
+      "fix_prs": [],
+      "maintainer_engaged": true,
+      "finding_folder": "findings/UiPath__coder_eval__command-executed-mentions/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [
+        {
+          "url": "https://github.com/UiPath/coder_eval/pull/242",
+          "number": 242,
+          "is_ours": true,
+          "by_maintainer": false,
+          "state": "merged",
+          "merged": true,
+          "draft": false
+        }
+      ],
+      "issue_unavailable": null,
+      "note": null
+    },
+    {
+      "org": "UKGovernmentBEIS",
+      "repo": "inspect_evals",
+      "number": 2820,
+      "url": "https://github.com/UKGovernmentBEIS/inspect_evals/issues/2820",
+      "title": "air_bench: the evaluated model generates its own judge score",
+      "environment": "`air_bench` (`annotate()` judge turn, `air_bench_scorer`)",
+      "pattern_tags": [
+        "model judges its own answer",
+        "judge score not range-checked"
+      ],
+      "pattern_slugs": [
+        "10-llm-judge-parsing",
+        "15-submission-disables-checker"
+      ],
+      "severity": null,
+      "filed": "2026-11-04",
+      "state": "open",
+      "state_reason": null,
+      "status": "open",
+      "fix_prs": [],
+      "maintainer_engaged": false,
+      "finding_folder": "findings/UKGovernmentBEIS__inspect_evals__air-bench-self-judged/",
+      "needs_writeup": false,
+      "excluded_prs": [],
+      "included_prs": [],
+      "closed_without_fix": false,
+      "partial_fix_prs": [],
+      "issue_unavailable": null,
+      "note": null
     },
     {
       "org": "verl-project",
@@ -1070,7 +1709,8 @@
       "included_prs": [],
       "closed_without_fix": true,
       "partial_fix_prs": [],
-      "issue_unavailable": null
+      "issue_unavailable": null,
+      "note": null
     }
   ]
 }

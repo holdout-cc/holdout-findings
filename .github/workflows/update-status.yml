@@ -25,6 +25,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/update_status.py
       - name: Check the regenerated files
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/check.py
       - name: Decide whether to commit
         id: decide
