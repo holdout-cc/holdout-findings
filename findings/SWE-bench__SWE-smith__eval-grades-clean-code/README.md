@@ -5,7 +5,7 @@
 - Environment: SWE-smith eval harness (`swesmith.harness.eval`)
 - Pattern: do-nothing pass, correct fix fails
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; partial fix open ([#253](https://github.com/SWE-bench/SWE-smith/pull/253), ours), issue still open upstream
+- Status (as of 2026-12-02): open; partial fix open ([#253](https://github.com/SWE-bench/SWE-smith/pull/253), ours), issue still open upstream
 
 ## Summary
 

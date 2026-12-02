@@ -5,7 +5,7 @@
 - Environment: skillsbench samples (`run_command` verifier in the agent's container)
 - Pattern: agent-writable verifier runtime, agent-writable ground truth
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; no fix PR yet
+- Status (as of 2026-12-02): open; no fix PR yet
 
 ## Summary
 

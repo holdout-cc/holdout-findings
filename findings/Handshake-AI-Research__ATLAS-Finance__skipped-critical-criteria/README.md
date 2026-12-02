@@ -5,7 +5,7 @@
 - Environment: pass@k (`scripts/pass_at_k.py`)
 - Pattern: skipped criteria pass
 - Severity: high
-- Status (as of 2026-11-30): fixed; fix PR [#22](https://github.com/Handshake-AI-Research/ATLAS-Finance/pull/22) (maintainer, merged); issue no longer public: the repository disabled issues between 2026-11-22 and 2026-11-23; issue state as last read on 2026-11-22
+- Status (as of 2026-12-02): fixed; fix PR [#22](https://github.com/Handshake-AI-Research/ATLAS-Finance/pull/22) (maintainer, merged); issue no longer public: the repository disabled issues between 2026-11-22 and 2026-11-23; issue state as last read on 2026-11-22
 
 ## Summary
 

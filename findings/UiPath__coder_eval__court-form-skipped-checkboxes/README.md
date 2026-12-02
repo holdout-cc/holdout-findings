@@ -5,7 +5,7 @@
 - Environment: skillsbench court-form-filling
 - Pattern: skipped tests pass
 - Severity: high
-- Status (as of 2026-11-30): fixed; fix PR [#243](https://github.com/UiPath/coder_eval/pull/243) (community, closed), [#260](https://github.com/UiPath/coder_eval/pull/260) (maintainer, merged)
+- Status (as of 2026-12-02): fixed; fix PR [#243](https://github.com/UiPath/coder_eval/pull/243) (community, closed), [#260](https://github.com/UiPath/coder_eval/pull/260) (maintainer, merged)
 
 ## Summary
 

@@ -5,7 +5,7 @@
 - Environment: `command_executed` criterion (`require_success: true`)
 - Pattern: substring match, tool-call success only
 - Severity: not yet rated
-- Status (as of 2026-11-30): acknowledged; partial fix merged ([#242](https://github.com/UiPath/coder_eval/pull/242), ours), issue still open upstream
+- Status (as of 2026-12-02): acknowledged; partial fix merged ([#242](https://github.com/UiPath/coder_eval/pull/242), ours), issue still open upstream
 
 ## Summary
 

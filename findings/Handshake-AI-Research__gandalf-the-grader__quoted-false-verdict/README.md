@@ -5,7 +5,7 @@
 - Environment: judge verdict parsing (`Verdict.from_raw`)
 - Pattern: judge parse default
 - Severity: medium
-- Status (as of 2026-11-30): open; fix PR [#48](https://github.com/Handshake-AI-Research/gandalf-the-grader/pull/48) (ours, open)
+- Status (as of 2026-12-02): open; fix PR [#48](https://github.com/Handshake-AI-Research/gandalf-the-grader/pull/48) (ours, open)
 
 ## Summary
 

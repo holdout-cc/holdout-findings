@@ -5,7 +5,7 @@
 - Environment: NumericDiff (Python and JS)
 - Pattern: documented options ignored
 - Severity: medium
-- Status (as of 2026-11-30): open; fix PR [#252](https://github.com/braintrustdata/autoevals/pull/252) (community, open)
+- Status (as of 2026-12-02): open; fix PR [#252](https://github.com/braintrustdata/autoevals/pull/252) (community, open)
 
 ## Summary
 

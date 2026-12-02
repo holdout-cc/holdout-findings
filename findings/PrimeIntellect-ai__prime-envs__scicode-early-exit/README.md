@@ -5,7 +5,7 @@
 - Environment: scicode (`run_step_test`)
 - Pattern: early exit passes
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#1092](https://github.com/PrimeIntellect-ai/prime-envs/pull/1092) (ours, draft)
+- Status (as of 2026-12-02): open; fix PR [#1092](https://github.com/PrimeIntellect-ai/prime-envs/pull/1092) (ours, draft)
 
 ## Summary
 

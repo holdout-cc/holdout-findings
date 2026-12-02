@@ -5,7 +5,7 @@
 - Environment: samples/on-policy-self-distillation
 - Pattern: budget not enforced
 - Severity: high
-- Status (as of 2026-11-30): open; partial fix open ([#116](https://github.com/scaleapi/rsi-benchmark/pull/116), ours), issue still open upstream
+- Status (as of 2026-12-02): open; partial fix open ([#116](https://github.com/scaleapi/rsi-benchmark/pull/116), ours), issue still open upstream
 
 ## Summary
 

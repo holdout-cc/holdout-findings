@@ -5,7 +5,7 @@
 - Environment: Harbor taskset shared grading (`HarborTask.stage_tests`)
 - Pattern: agent-added conftest
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#3200](https://github.com/PrimeIntellect-ai/verifiers/pull/3200) (ours, open)
+- Status (as of 2026-12-02): fixed; fix PR [#3200](https://github.com/PrimeIntellect-ai/verifiers/pull/3200) (ours, closed), [#3320](https://github.com/PrimeIntellect-ai/verifiers/pull/3320) (maintainer, merged)
 
 ## Summary
 

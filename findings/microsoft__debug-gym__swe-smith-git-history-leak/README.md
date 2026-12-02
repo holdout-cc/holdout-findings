@@ -5,7 +5,7 @@
 - Environment: `SWESmithEnv` (`configs/swesmith.yaml`)
 - Pattern: solution in git history
 - Severity: not yet rated
-- Status (as of 2026-11-30): fixed; fix PR [#398](https://github.com/microsoft/debug-gym/pull/398) (ours, merged)
+- Status (as of 2026-12-02): fixed; fix PR [#398](https://github.com/microsoft/debug-gym/pull/398) (ours, merged)
 
 ## Summary
 

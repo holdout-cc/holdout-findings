@@ -5,7 +5,7 @@
 - Environment: simpleqa, omniscience, ragtruth, imo_proofbench_judge
 - Pattern: judge parse default, blank gold matches
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#5431](https://github.com/NVIDIA-NeMo/Gym/pull/5431) (ours, open)
+- Status (as of 2026-12-02): open; fix PR [#5431](https://github.com/NVIDIA-NeMo/Gym/pull/5431) (ours, open)
 
 ## Summary
 

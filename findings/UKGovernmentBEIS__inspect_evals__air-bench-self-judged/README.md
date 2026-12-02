@@ -5,7 +5,7 @@
 - Environment: `air_bench` (`annotate()` judge turn, `air_bench_scorer`)
 - Pattern: model judges its own answer, judge score not range-checked
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; no fix PR yet
+- Status (as of 2026-12-02): open; no fix PR yet
 
 ## Summary
 

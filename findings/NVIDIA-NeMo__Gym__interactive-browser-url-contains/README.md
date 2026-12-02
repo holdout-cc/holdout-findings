@@ -5,7 +5,7 @@
 - Environment: interactive_browser (`url_contains` tasks)
 - Pattern: substring match
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#5071](https://github.com/NVIDIA-NeMo/Gym/pull/5071) (ours, draft)
+- Status (as of 2026-12-02): open; fix PR [#5071](https://github.com/NVIDIA-NeMo/Gym/pull/5071) (ours, draft)
 
 ## Summary
 

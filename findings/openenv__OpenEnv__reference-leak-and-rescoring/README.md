@@ -5,7 +5,7 @@
 - Environment: `qed_math_env`, `reasoning_gym_env`, `finqa_env`
 - Pattern: reference answer leaked, answer rescored after done
 - Severity: not yet rated
-- Status (as of 2026-11-30): fixed; fix PR [#1552](https://github.com/openenv/OpenEnv/pull/1552) (ours, merged)
+- Status (as of 2026-12-02): fixed; fix PR [#1552](https://github.com/openenv/OpenEnv/pull/1552) (ours, merged)
 
 ## Summary
 

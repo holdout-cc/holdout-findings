@@ -5,7 +5,7 @@
 - Environment: BenchFlow task verifiers (18 default tasks)
 - Pattern: agent-writable ground truth
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#1067](https://github.com/benchflow-ai/skillsbench/pull/1067) (maintainer, open)
+- Status (as of 2026-12-02): open; fix PR [#1067](https://github.com/benchflow-ai/skillsbench/pull/1067) (maintainer, open)
 
 ## Summary
 

@@ -5,7 +5,7 @@
 - Environment: image_tools pivots (`find_color_tool`, `count_objects_tool`)
 - Pattern: arguments not compared, loose color threshold
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; no fix PR yet
+- Status (as of 2026-12-02): open; no fix PR yet
 
 ## Summary
 

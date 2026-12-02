@@ -5,7 +5,7 @@
 - Environment: examples/native/coding
 - Pattern: substring match
 - Severity: high
-- Status (as of 2026-11-30): open; no fix PR yet
+- Status (as of 2026-12-02): open; no fix PR yet
 
 ## Summary
 

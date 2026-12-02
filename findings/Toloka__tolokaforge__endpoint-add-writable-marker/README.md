@@ -5,7 +5,7 @@
 - Environment: examples/native/multi_service_endpoint_add (`endpoint_add`)
 - Pattern: agent-writable pass marker
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#1949](https://github.com/Toloka/tolokaforge/pull/1949) (ours, open)
+- Status (as of 2026-12-02): open; fix PR [#1949](https://github.com/Toloka/tolokaforge/pull/1949) (ours, open)
 
 ## Summary
 

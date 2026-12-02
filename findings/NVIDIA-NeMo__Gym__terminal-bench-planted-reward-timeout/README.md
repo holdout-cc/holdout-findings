@@ -5,7 +5,7 @@
 - Environment: terminal_bench_2_1
 - Pattern: planted reward file
 - Severity: not yet rated
-- Status (as of 2026-11-30): open; fix PR [#5165](https://github.com/NVIDIA-NeMo/Gym/pull/5165) (ours, open)
+- Status (as of 2026-12-02): open; fix PR [#5165](https://github.com/NVIDIA-NeMo/Gym/pull/5165) (ours, open)
 
 ## Summary
 

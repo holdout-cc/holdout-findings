@@ -5,7 +5,7 @@
 - Environment: hotpotqa_qa (`is_correct_strict` reward)
 - Pattern: substring match
 - Severity: not yet rated
-- Status (as of 2026-11-30): fixed; fix PR [#5172](https://github.com/NVIDIA-NeMo/Gym/pull/5172) (ours, merged); note: the fix adds an opt-in `reward_metric: answer_em`; the default is still `is_correct_strict`, so hedged answers still score 1.0 unless `answer_em` is selected
+- Status (as of 2026-12-02): fixed; fix PR [#5172](https://github.com/NVIDIA-NeMo/Gym/pull/5172) (ours, merged); note: the fix adds an opt-in `reward_metric: answer_em`; the default is still `is_correct_strict`, so hedged answers still score 1.0 unless `answer_em` is selected
 
 ## Summary
 
